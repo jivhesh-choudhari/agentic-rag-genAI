@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+env/
+venv/
+.venv/
+
+# VSCode / IDE
+.vscode/
+.idea/
+
+# Environment files
+*.env
+.env.*
+
+# Logs
+*.log
+
+# Data / Indexes (Chroma, FAISS, embeddings, temp files)
+data/
+index/
+chroma/
+vectorstore/
+*.db
+*.pickle
+*.pkl
+
+# PDF uploads
+uploads/
+pdfs/
+
+# Model outputs
+models/
+generated/
+cache/
+ollama_models/
+
+# Build files
+build/
+dist/
+
+# Node / UI (if using React or JS UI)
+node_modules/
+*.lock
+npm-debug.log
+
+# Docker
+*.tar
+docker-compose.override.yml
+
+# System files
+.DS_Store
+Thumbs.db
