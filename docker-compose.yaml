@@ -1,15 +1,18 @@
 services:
-  api:
-    image: jivheshchoudhari/rag-app
+  rag_app:
+    build: .
     container_name: rag_app
     ports:
-      - "8000:8000"
+      - "8501:8501"
     env_file:
       - .env
     volumes:
-      - ./db:/app/db
+      - ./data:/app/data  # persist PDFs, chunks, index, report
+      - ./app:/app/app
+      - ./ui:/app/ui
     networks:
       - rag_net
+    restart: unless-stopped
 
 networks:
   rag_net:
