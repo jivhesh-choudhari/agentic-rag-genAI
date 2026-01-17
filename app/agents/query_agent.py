@@ -1,14 +1,29 @@
-class QueryAgent:
-    """
-    Agentic step to rewrite or expand the query.
-    """
+from langchain_openai import ChatOpenAI
+from pydantic import BaseModel, Field
 
-    def rewrite(self, query: str) -> str:
+class QueryRewriteOutput(BaseModel):
+    rewritten_query: str = Field(..., description="Rephrased, clean, improved query.")
+
+class QueryRewriteAgent:
+    def __init__(self, model="gpt-4o-mini", temperature=0.1):
+        self.llm = ChatOpenAI(model=model, temperature=temperature).with_structured_output(QueryRewriteOutput)
+
+    def run(self, question: str):
+        prompt = f"""
+
+            You are a query rewriting assistant for a PDF-based RAG system.
+            Improve the user's query ONLY if necessary by:
+            - fixing grammar,
+            - making intent explicit,
+            - expanding acronyms.
+
+            DO NOT add new information.
+            DO NOT hallucinate.
+            DO NOT change meaning.
+
+            Return only the improved query.
+
+            User Query:
+            {question}
         """
-        For now, just a placeholder.
-        Could implement:
-        - Synonym expansion
-        - Stopword removal
-        - LLM-based rephrasing
-        """
-        return query
+        return self.llm.invoke(prompt)

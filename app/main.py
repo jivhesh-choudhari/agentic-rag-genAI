@@ -7,14 +7,12 @@ from app.ingestion.text_cleaner import TextCleaner
 from app.ingestion.chunker import Chunker
 from app.embeddings.embedder import Embedder
 from app.embeddings.index_manager import IndexManager
-from app.retrieval.retriever import Retriever
-from app.retrieval.trace_formatter import TraceFormatter
-from app.agents.query_agent import QueryAgent
-from app.agents.answer_agent import AnswerAgent
+from app.graph import build_graph
+from app.utils.retrieval import setup_retrieval
 
 def load_config():
     """Load YAML config."""
-    with open("config.yml", "r") as f:
+    with open("app/config.yml", "r") as f:
         return yaml.safe_load(f)
 
 
@@ -73,45 +71,39 @@ def build_index():
 
 
 def run_query_pipeline(query: str):
-    print(f"[DEBUG] Running query pipeline for: {query}")
+    print(f"[DEBUG] Running pipeline for query: {query}")
+
     config = load_config()
-    print(f"[DEBUG] Config Loaded")
 
     index_dir = config["paths"]["index_dir"]
-    model_name = config["embedding"]["model_name"]
+    embed_model = config["embedding"]["model_name"]
     top_k = config["retrieval"]["top_k"]
-    print(f"[DEBUG] Using embedding model: {model_name}")
-    print(f"[DEBUG] Using top_k: {top_k}")
-        
-    
-    index_manager = IndexManager(index_dir)
-    index_manager.load()
-    print(f"[DEBUG] Index Loaded")
-    
-    # ---- Agentic Query Rewrite ----
-    query_agent = QueryAgent()
-    query_expanded = query_agent.rewrite(query)
-    print(f"[DEBUG] Expanded Query: {query_expanded}")
 
-    embedder = Embedder(model_name)
-    query_vector = np.array(embedder.embed([query_expanded]))
-    print(f"[DEBUG] Query Vector: {query_vector.shape}")
-    
-    retriever = Retriever(index_manager, top_k)
-    retrieved_chunks = retriever.retrieve(query_vector)
-    print(f"[DEBUG] Retrieved {len(retrieved_chunks)} Chunks")
+    print("[DEBUG] Initializing retrieval stack...")
+    setup_retrieval(index_dir, embed_model, top_k)
+    print("[DEBUG] Retrieval setup complete.")
 
-    traces = TraceFormatter.format(retrieved_chunks)
-    print(f"[DEBUG] Formatted Retrieval Traces")
+    graph = build_graph()
 
-    answer_agent = AnswerAgent()
-    answer = answer_agent.generate_answer(query_expanded, retrieved_chunks)
-    
+    init_state = {
+        "question": query,
+        "rewritten_query": "",
+        "retrieved_chunks": [],
+        "answer": "",
+        "citations": [],
+        "mode": "",
+        "confidence": 0.0,
+        "needs_rerun": False,
+    }
+
+    final_state = graph.invoke(init_state)
 
     return {
         "query": query,
-        "answer": answer["answer"],
-        "citations": answer["citations"],
-        "confidence": answer["confidence"],
-        "retrieval_trace": traces
+        "rewritten_query": final_state["rewritten_query"],
+        "answer": final_state["answer"],
+        "citations": final_state["citations"],
+        "confidence": final_state["confidence"],
+        "mode": final_state["mode"],
+        "retrieval_trace": final_state["retrieved_chunks"],  # raw chunks
     }
