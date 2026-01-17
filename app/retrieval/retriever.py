@@ -1,14 +1,37 @@
+import numpy as np
+
 class Retriever:
     """
-    Dense (vector) retriever using IndexManager.
+    Performs top-k retrieval from FAISS index.
     """
 
-    def __init__(self, index_manager, top_k: int):
+    def __init__(self, index_manager, top_k: int = 5):
         self.index_manager = index_manager
         self.top_k = top_k
 
-    def retrieve(self, query_embedding: list) -> list:
+    def retrieve(self, query_vector: np.ndarray) -> list:
         """
-        Returns top-k retrieved chunks with metadata.
+        Returns top-k chunks with score and metadata.
+        Output: list of dicts
+        {
+            "chunk_id": str,
+            "text": str,
+            "filename": str,
+            "page": int,
+            "score": float
+        }
         """
-        return self.index_manager.search(query_embedding, self.top_k)
+        D, I = self.index_manager.index.search(query_vector.astype("float32"), self.top_k)
+
+        results = []
+        for dist, idx in zip(D[0], I[0]):
+            chunk = self.index_manager.metadata[idx]
+            results.append({
+                "chunk_id": chunk["chunk_id"],
+                "text": chunk["text"],
+                "filename": chunk["filename"],
+                "page": chunk["page"],
+                "score": float(1 / (1 + dist))  # similarity-like score
+            })
+
+        return results

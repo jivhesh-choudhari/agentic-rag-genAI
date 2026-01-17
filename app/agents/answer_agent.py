@@ -1,24 +1,29 @@
 class AnswerAgent:
     """
-    Synthesizes final answer grounded in retrieved chunks.
-    Checks for evidence, prevents hallucinations.
+    Combines retrieved chunks to produce grounded answer.
     """
-
-    def __init__(self, llm=None):
-        self.llm = llm
 
     def generate_answer(self, query: str, retrieved_chunks: list) -> dict:
         """
-        Returns:
-        {
-            "answer": "...",
-            "citations": [...],
-            "confidence": float
-        }
+        Very simple baseline:
+        - Concatenate top chunks
+        - Provide citations
         """
-        # TODO: implement synthesis + evidence checking
+        if not retrieved_chunks:
+            return {
+                "answer": "No relevant information found.",
+                "citations": [],
+                "confidence": 0.0
+            }
+
+        answer_text = " ".join([c["text"] for c in retrieved_chunks])
+        citations = [f"{c['filename']}:{c['page']}" for c in retrieved_chunks]
+
+        # Confidence: average similarity score
+        confidence = sum(c["score"] for c in retrieved_chunks) / len(retrieved_chunks)
+
         return {
-            "answer": "",
-            "citations": [],
-            "confidence": 0.0
+            "answer": answer_text,
+            "citations": citations,
+            "confidence": round(confidence, 3)
         }

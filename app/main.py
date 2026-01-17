@@ -1,6 +1,7 @@
 import yaml
 import os
 import json
+import numpy as np
 from app.ingestion.pdf_loader import PDFLoader
 from app.ingestion.text_cleaner import TextCleaner
 from app.ingestion.chunker import Chunker
@@ -10,7 +11,6 @@ from app.retrieval.retriever import Retriever
 from app.retrieval.trace_formatter import TraceFormatter
 from app.agents.query_agent import QueryAgent
 from app.agents.answer_agent import AnswerAgent
-
 
 def load_config():
     """Load YAML config."""
@@ -72,5 +72,54 @@ def build_index():
     print("[DEBUG] Index successfully built!")
 
 
+def run_query_pipeline(query: str):
+    print(f"[DEBUG] Running query pipeline for: {query}")
+    config = load_config()
+    print(f"[DEBUG] Config Loaded")
+
+    index_dir = config["paths"]["index_dir"]
+    model_name = config["embedding"]["model_name"]
+    top_k = config["retrieval"]["top_k"]
+    print(f"[DEBUG] Using embedding model: {model_name}")
+    print(f"[DEBUG] Using top_k: {top_k}")
+        
+    
+    index_manager = IndexManager(index_dir)
+    index_manager.load()
+    print(f"[DEBUG] Index Loaded")
+    
+    # ---- Agentic Query Rewrite ----
+    query_agent = QueryAgent()
+    query_expanded = query_agent.rewrite(query)
+    print(f"[DEBUG] Expanded Query: {query_expanded}")
+
+    embedder = Embedder(model_name)
+    query_vector = np.array(embedder.embed([query_expanded]))
+    print(f"[DEBUG] Query Vector: {query_vector.shape}")
+    
+    retriever = Retriever(index_manager, top_k)
+    retrieved_chunks = retriever.retrieve(query_vector)
+    print(f"[DEBUG] Retrieved {len(retrieved_chunks)} Chunks")
+
+    traces = TraceFormatter.format(retrieved_chunks)
+    print(f"[DEBUG] Formatted Retrieval Traces")
+
+    answer_agent = AnswerAgent()
+    answer = answer_agent.generate_answer(query_expanded, retrieved_chunks)
+    
+
+    return {
+        "query": query,
+        "answer": answer["answer"],
+        "citations": answer["citations"],
+        "confidence": answer["confidence"],
+        "retrieval_trace": traces
+    }
+
+
 if __name__ == "__main__":
     build_index()
+    user_query = input("Enter your question: ")
+    result = run_query_pipeline(user_query)
+    print("\n=== Answer ===")
+    print(result["answer"])

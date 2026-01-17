@@ -1,14 +1,19 @@
 class TraceFormatter:
     """
-    Formats retrieval metadata for transparent traces:
-    filename, page, chunk_id, score.
+    Formats retrieval metadata for transparent traces.
     """
 
     @staticmethod
     def format(chunks: list) -> list:
         """
-        Input: list of retrieved chunks
-        Output: formatted trace for UI or logs
+        Returns only essential info for UI/logging.
         """
-        # TODO
-        return []
+        traces = []
+        for c in chunks:
+            traces.append({
+                "filename": c["filename"],
+                "page": c["page"],
+                "chunk_id": c["chunk_id"],
+                "score": round(c["score"], 3)
+            })
+        return traces

@@ -1,14 +1,14 @@
 class QueryAgent:
     """
-    Agentic step: rewrite or expand user query to improve retrieval.
+    Agentic step to rewrite or expand the query.
     """
-
-    def __init__(self, llm=None):
-        self.llm = llm  # optional
 
     def rewrite(self, query: str) -> str:
         """
-        Improve query using rules or LLM.
+        For now, just a placeholder.
+        Could implement:
+        - Synonym expansion
+        - Stopword removal
+        - LLM-based rephrasing
         """
-        # TODO: implement heuristic or LLM-based rewrite
         return query
