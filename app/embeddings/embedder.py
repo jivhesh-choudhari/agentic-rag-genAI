@@ -1,15 +1,16 @@
+from sentence_transformers import SentenceTransformer
+
 class Embedder:
     """
-    Wraps the embedding model (API or local model).
+    Embeds text using a transformer model.
     """
 
     def __init__(self, model_name: str):
-        self.model_name = model_name
-        # TODO: Load model
+        self.model = SentenceTransformer(model_name)
 
-    def embed(self, text: str) -> list:
+    def embed(self, texts: list) -> list:
         """
-        Convert text to embedding vector (list of floats).
+        texts: list of strings
+        returns list of embedding vectors
         """
-        # TODO: implement embedding call
-        return []
+        return self.model.encode(texts, convert_to_numpy=True).tolist()

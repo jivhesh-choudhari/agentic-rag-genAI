@@ -1,11 +1,10 @@
+import re
 class TextCleaner:
     """
-    Cleans raw extracted text from PDFs.
+    Cleans extracted PDF text.
     """
 
     def clean(self, text: str) -> str:
-        """
-        Apply whitespace fixes, remove headers/footers, etc.
-        """
-        # TODO: Implement cleaning logic
-        return text
+        text = text.replace("\n", " ")
+        text = re.sub(r"\s+", " ", text)
+        return text.strip()

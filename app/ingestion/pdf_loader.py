@@ -1,18 +1,24 @@
+import os
+from PyPDF2 import PdfReader
+
 class PDFLoader:
     """
-    Loads PDFs, extracts text + metadata (page numbers, filenames).
+    Loads PDFs and extracts page-wise text + metadata.
     """
 
-    def __init__(self):
-        pass
+    def load(self, pdf_path: str) -> list:
+        """
+        Returns list of {filename, page, text}.
+        """
+        reader = PdfReader(pdf_path)
+        pages = []
 
-    def load_pdf(self, pdf_path: str) -> list:
-        """
-        Extract text from PDF and return:
-        [
-            {"page": 1, "text": "...", "filename": "x.pdf"},
-            ...
-        ]
-        """
-        # TODO: Implement PyPDF2/pdfminer logic
-        return []
+        for i, page in enumerate(reader.pages):
+            text = page.extract_text() or ""
+            pages.append({
+                "filename": os.path.basename(pdf_path),
+                "page": i + 1,
+                "text": text
+            })
+
+        return pages
