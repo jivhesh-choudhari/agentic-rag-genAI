@@ -1,8 +1,8 @@
 from langgraph.graph import StateGraph, END
-from agents.query_agent import QueryRewriteAgent
-from agents.answer_agent import AnswerAgent
-from agents.quality_agent import QualityAgent
-from utils.retrieval import retrieve_top_k  
+from .agents.query_agent import QueryRewriteAgent
+from .agents.answer_agent import AnswerAgent
+from .agents.quality_agent import QualityAgent
+from .utils.retrieval import retrieve_top_k  
 
 
 # ---------- STATE ----------

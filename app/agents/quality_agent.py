@@ -1,5 +1,5 @@
 from langchain_openai import ChatOpenAI
-from agents.schemas import QualityAgentOutput
+from .schemas import QualityAgentOutput
 
 class QualityAgent:
     def __init__(self, model="gpt-4o-mini", temperature=0.0):
