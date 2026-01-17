@@ -1,4 +1,5 @@
 from langchain_openai import ChatOpenAI
+from .tools.confidence_tool import derive_confidence
 from .schemas import AnswerAgentOutput
 
 class AnswerAgent:
@@ -36,4 +37,13 @@ class AnswerAgent:
         """
 
         result: AnswerAgentOutput = self.llm.invoke(prompt)
+        
+        final_confidence = derive_confidence(
+            llm_confidence=result.confidence,
+            retrieved_chunks=retrieved_chunks,
+            alpha=0.7
+        )
+
+        # Replace LLM confidence with grounded confidence
+        result.confidence = final_confidence
         return result
