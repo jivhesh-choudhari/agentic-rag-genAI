@@ -1,0 +1,22 @@
+paths:
+  pdf_dir: "data/pdfs"
+  chunks_file: "data/chunks.json"
+  index_dir: "data/index"
+
+ingestion:
+  chunk_size: 500
+  chunk_overlap: 100
+
+embedding:
+  model_name: "sentence-transformers/all-MiniLM-L6-v2"
+
+retrieval:
+  top_k: 5
+
+agentic:
+  query_rewrite: true
+  min_confidence: 0.55  # low-confidence fallback threshold
+
+evaluation:
+  eval_set: "app/evaluation/eval_set.csv"
+  report_path: "data/retrieval_report.md"
