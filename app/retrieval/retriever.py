@@ -1,5 +1,6 @@
 import numpy as np
-
+from app.embeddings.embedder import Embedder
+import numpy as np
 class Retriever:
     """
     Performs top-k retrieval from FAISS index.
@@ -35,3 +36,11 @@ class Retriever:
             })
 
         return results
+    
+    def retrieve_question(self, query: str):
+        """
+        Convenience wrapper for evaluation: embeds query + retrieves top-k chunks.
+        """
+        embedder = Embedder("sentence-transformers/all-MiniLM-L6-v2")  
+        query_vec = np.array(embedder.embed([query]))
+        return self.retrieve(query_vec)

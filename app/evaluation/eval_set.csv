@@ -1,0 +1,11 @@
+question,gold_citation
+"What is the main contribution of the paper?","Attention-Is-All-You-Need.pdf:1"
+"What problem does the Transformer solve?","Attention-Is-All-You-Need.pdf:1"
+"Describe the self-attention mechanism.","Attention-Is-All-You-Need.pdf:3"
+"What is the dimensionality of keys, queries, and values?","Attention-Is-All-You-Need.pdf:4"
+"How does multi-head attention work?","Attention-Is-All-You-Need.pdf:4"
+"What is the positional encoding used for?","Attention-Is-All-You-Need.pdf:3"
+"Which optimizer is used in the experiments?","Attention-Is-All-You-Need.pdf:6"
+"How many layers does the encoder and decoder have?","Attention-Is-All-You-Need.pdf:6"
+"What datasets are used for evaluation?","Attention-Is-All-You-Need.pdf:6"
+"Summarize the main findings of the experiments.","Attention-Is-All-You-Need.pdf:6"
