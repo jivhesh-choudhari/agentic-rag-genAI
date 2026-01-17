@@ -115,11 +115,3 @@ def run_query_pipeline(query: str):
         "confidence": answer["confidence"],
         "retrieval_trace": traces
     }
-
-
-if __name__ == "__main__":
-    build_index()
-    user_query = input("Enter your question: ")
-    result = run_query_pipeline(user_query)
-    print("\n=== Answer ===")
-    print(result["answer"])
