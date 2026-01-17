@@ -20,7 +20,7 @@ venv/
 
 # Data / Indexes (Chroma, FAISS, embeddings, temp files)
 data/
-db/
+eval/*
 index/
 chroma/
 vectorstore/
