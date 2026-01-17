@@ -22,7 +22,9 @@ class Retriever:
             "score": float
         }
         """
+        print("[DEBUG] Index size =", self.index_manager.index.ntotal)
         D, I = self.index_manager.index.search(query_vector.astype("float32"), self.top_k)
+        print("[DEBUG] shapes of D and I:", D.shape, I.shape)
 
         results = []
         for dist, idx in zip(D[0], I[0]):

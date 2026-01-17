@@ -1,4 +1,3 @@
-import yaml
 import os
 import json
 import numpy as np
@@ -9,11 +8,7 @@ from app.embeddings.embedder import Embedder
 from app.embeddings.index_manager import IndexManager
 from app.graph import build_graph
 from app.utils.retrieval import setup_retrieval
-
-def load_config():
-    """Load YAML config."""
-    with open("app/config.yml", "r") as f:
-        return yaml.safe_load(f)
+from app.utils.config import load_config
 
 
 def build_index():
