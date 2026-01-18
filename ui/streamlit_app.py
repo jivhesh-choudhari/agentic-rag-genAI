@@ -19,9 +19,10 @@ with st.sidebar:
         with st.spinner("Building index..."):
             build_index()
         st.success("Index successfully rebuilt!")
+        st.session_state["query_input"] = ""  # <--- reset
 
 st.header("Ask a Question")
-query = st.text_input("Enter your question here:")
+query = st.text_input("Enter your question here:", key="query_input")
 
 if query:
     with st.spinner("Retrieving answer..."):

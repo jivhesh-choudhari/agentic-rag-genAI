@@ -68,6 +68,13 @@ def answer_node(state: RAGState):
 
 def quality_node(state: RAGState):
     print("\n[DEBUG] --- QUALITY NODE ---")
+    
+    # Only evaluate quality if the mode is 'answer'
+    if state.get("mode") != "answer":
+        print(f"[DEBUG] Skipping quality check for mode: {state['mode']}")
+        state["needs_rerun"] = False
+        return state
+
     print(f"[DEBUG] Evaluating answer quality...")
 
     q = quality_agent.run(state["question"], state["answer"])
