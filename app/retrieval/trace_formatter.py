@@ -1,3 +1,5 @@
+# Depricated
+
 class TraceFormatter:
     """
     Formats retrieval metadata for transparent traces.

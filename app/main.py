@@ -1,3 +1,5 @@
+from dotenv import load_dotenv
+load_dotenv()
 import os
 import json
 import numpy as np
@@ -10,6 +12,11 @@ from app.graph import build_graph
 from app.utils.retrieval import setup_retrieval
 from app.utils.config import load_config
 
+# Check if OPENAI_API_KEY is set
+if "OPENAI_API_KEY" not in os.environ:
+    raise EnvironmentError("ERROR: OPENAI_API_KEY not found in environment variables.")
+else:
+    print("DEBUG: OPENAI_API_KEY found.")
 
 def build_index():
     config = load_config()
