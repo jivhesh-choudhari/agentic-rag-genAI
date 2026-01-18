@@ -7,9 +7,10 @@ services:
     env_file:
       - .env
     volumes:
-      - ./data:/app/data  # persist PDFs, chunks, index, report
-      - ./app:/app/app
-      - ./ui:/app/ui
+      - ./data:/app/data       # PDFs, chunks, index, reports
+      - ./eval:/app/eval       # evaluation CSVs / reports
+      - ./app:/app/app         # app code
+      - ./ui:/app/ui           # UI code
     networks:
       - rag_net
     restart: unless-stopped
